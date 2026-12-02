@@ -2,6 +2,8 @@
 
 tagtwins finds signals that have different names but are secretly showing the same sensor.
 
+In technical terms: duplicate and redundant tag detection in a historian export. It finds exact, rescaled and delayed copies of one signal.
+
 ## The problem, explained simply
 
 Picture a house with a thermometer display for each room, where by a wiring mistake the display labelled "bedroom" shows the kitchen's thermometer. Both displays show sensible numbers, so nobody notices, and nobody is watching the bedroom at all. Plants make this mistake when thousands of signals are set up by copy and paste: two names end up pointing at one source, and one instrument is not being monitored. The copy can also be disguised, shown in other units or arriving a few seconds late, which makes it hard to find by eye. It usually comes to light during an incident, when the measurement that should have warned people turns out to have been a copy of another. tagtwins compares all signals in an export from the data archive and lists the pairs that are the same signal in disguise, while leaving alone honest neighbours: separate sensors that simply measure the same process.
